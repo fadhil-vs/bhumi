@@ -1,7 +1,7 @@
 /**
  * Bhumi Foods — Process Video Player Component
- * Renders YouTube embed cards for the factory process section.
- * Falls back to a styled placeholder if no YouTube URL is set.
+ * Supports uploaded MP4 videos (auto-looping muted preview + click for controls/sound),
+ * YouTube URLs, and styled placeholders.
  */
 
 /** Extract YouTube video ID from any YT URL */
@@ -9,6 +9,13 @@ function getYouTubeId(url) {
   if (!url) return null;
   const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
   return m ? m[1] : null;
+}
+
+/** Check if URL is a direct video file (MP4/WebM/MOV or Supabase Storage video) */
+function isDirectVideoUrl(url) {
+  if (!url) return false;
+  if (getYouTubeId(url)) return false;
+  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || url.includes('/storage/v1/object/');
 }
 
 /**
@@ -19,57 +26,73 @@ function getYouTubeId(url) {
 export function renderVideoCard(step, lang = 'en') {
   const title  = step[`title_${lang}`] || step.title_en || `Step ${step.step_number}`;
   const sub    = step[`sub_${lang}`]   || step.sub_en   || '';
-  const ytId   = getYouTubeId(step.storage_path);
+  const url    = step.storage_path || '';
+  const ytId   = getYouTubeId(url);
+  const isMp4  = isDirectVideoUrl(url);
   const thumb  = step.thumbnail_path || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : null);
 
   return /* html */`
-    <div class="process-step-card rounded-sm overflow-hidden flex-shrink-0 w-[280px] sm:w-auto" role="listitem">
+    <div class="process-step-card rounded-xl overflow-hidden flex-shrink-0 w-[260px] sm:w-auto bg-white/10 border border-white/15 backdrop-blur-xs" role="listitem">
 
       <!-- Video / Placeholder area -->
-      <div class="video-placeholder aspect-video relative group">
+      <div class="video-placeholder aspect-[9/14] sm:aspect-video relative group bg-[#1B4170]/70 overflow-hidden">
 
-        ${ytId ? `
-          <!-- YouTube embed — loads on click to avoid autoplay issues -->
+        ${isMp4 ? `
+          <!-- Direct MP4 Video (silent loop, click to toggle controls/sound) -->
+          <video
+            src="${url}"
+            ${thumb ? `poster="${thumb}"` : ''}
+            class="factory-mp4-video absolute inset-0 w-full h-full object-cover cursor-pointer"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <button type="button" class="mp4-sound-btn absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 rounded-full bg-black/60 hover:bg-black/80 text-white text-[10px] font-semibold flex items-center gap-1 transition">
+            <span>Sound / Controls</span>
+          </button>
+        ` : ytId ? `
+          <!-- YouTube embed — loads on click -->
           <div class="yt-embed-wrapper absolute inset-0 cursor-pointer" data-ytid="${ytId}">
             ${thumb ? `<img src="${thumb}" alt="${title}" class="w-full h-full object-cover">` : ''}
-            <!-- Play button overlay -->
             <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/20 transition-colors">
-              <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <svg class="w-6 h-6 text-forest ml-1" viewBox="0 0 24 24" fill="currentColor">
+              <div class="w-12 h-12 rounded-full bg-white/95 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <svg class="w-5 h-5 text-[#27598A] ml-0.5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5v14l11-7z"/>
                 </svg>
               </div>
             </div>
           </div>
         ` : `
-          <!-- Placeholder until YouTube URL is added in admin -->
+          <!-- Placeholder until MP4 or URL is added in admin -->
           <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4">
-            <div class="w-12 h-12 rounded-full border border-beige/40 flex items-center justify-center">
-              <span class="font-heading text-xl text-beige/70">${step.step_number}</span>
+            <div class="w-12 h-12 rounded-full border border-[#FCD34D]/50 flex items-center justify-center bg-white/5">
+              <span class="font-heading text-xl text-[#FCD34D]">${step.step_number}</span>
             </div>
-            <span class="text-white/30 text-xs uppercase tracking-widest text-center">
+            <span class="text-white/50 text-[11px] uppercase tracking-widest text-center">
               ${lang === 'ml' ? 'വീഡിയോ ഉടൻ വരും' : 'Video Coming Soon'}
             </span>
           </div>
         `}
 
         <!-- Step number badge -->
-        <div class="absolute top-3 left-3 w-7 h-7 rounded-full bg-beige/90 flex items-center justify-center z-10">
-          <span class="text-white text-xs font-bold">${step.step_number}</span>
+        <div class="absolute top-3 left-3 w-7 h-7 rounded-full bg-[#FCD34D] flex items-center justify-center z-10 shadow">
+          <span class="text-[#1B4170] text-xs font-bold">${step.step_number}</span>
         </div>
       </div>
 
       <!-- Label -->
       <div class="p-4">
         <p class="text-white font-semibold text-sm leading-snug mb-1">${title}</p>
-        ${sub ? `<p class="text-white/50 text-xs leading-relaxed">${sub}</p>` : ''}
+        ${sub ? `<p class="text-white/70 text-xs leading-relaxed">${sub}</p>` : ''}
       </div>
     </div>
   `;
 }
 
 /**
- * After rendering cards, call this to wire up the click-to-play YouTube embeds.
+ * After rendering cards, wire up YouTube click-to-play and MP4 controls toggle.
  */
 export function initYouTubeEmbeds() {
   document.querySelectorAll('.yt-embed-wrapper').forEach(wrapper => {
@@ -83,6 +106,17 @@ export function initYouTubeEmbeds() {
       iframe.setAttribute('allow', 'autoplay; encrypted-media; fullscreen');
       iframe.setAttribute('allowfullscreen', '');
       wrapper.replaceWith(iframe);
+    });
+  });
+
+  document.querySelectorAll('.mp4-sound-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const video = btn.parentElement.querySelector('video');
+      if (!video) return;
+      video.muted = !video.muted;
+      video.controls = true;
+      btn.remove();
     });
   });
 }

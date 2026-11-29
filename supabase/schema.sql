@@ -131,6 +131,62 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at          timestamptz NOT NULL DEFAULT now()
 );
 
+-- ── 8B. PHYSICAL STORES (2 Stores) ───────────────────────────
+CREATE TABLE IF NOT EXISTS physical_stores (
+  id            int PRIMARY KEY,
+  store_order   int NOT NULL UNIQUE,
+  name_en       text NOT NULL,
+  name_ml       text,
+  badge_en      text DEFAULT 'Open Monday – Saturday',
+  address       text NOT NULL,
+  phone         text NOT NULL,
+  hours         text DEFAULT 'Mon–Sat: 8:30 AM – 6:30 PM',
+  maps_url      text,
+  photo_url     text,
+  is_active     boolean NOT NULL DEFAULT true,
+  updated_at    timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO physical_stores (id, store_order, name_en, name_ml, badge_en, address, phone, hours, maps_url, photo_url, is_active)
+VALUES
+  (
+    1, 1,
+    'Bhumi Foods Experience Center — Mundur',
+    'ഭൂമി ഫുഡ്സ് എക്സ്പീരിയൻസ് സെന്റർ — മുണ്ടൂർ',
+    'Open Monday – Saturday',
+    'Bhumi Foods Ind, 14/31D Peringannur, Mundur, Thrissur, Kerala 680545',
+    '+91 9744 033 555',
+    'Mon–Sat: 8:30 AM – 6:30 PM (Sun Closed)',
+    'https://www.google.com/maps/search/?api=1&query=Bhumi+Foods+Mundur+Thrissur+Kerala+680545',
+    '/assets/images/fact_product.webp',
+    true
+  ),
+  (
+    2, 2,
+    'Bhumi Foods Outlet — Thrissur',
+    'ഭൂമി ഫുഡ്സ് ഔട്ട്‌ലെറ്റ് — തൃശ്ശൂർ',
+    'Open Monday – Saturday',
+    'Thrissur, Kerala',
+    '+91 9744 033 555',
+    'Mon–Sat: 9:00 AM – 7:00 PM',
+    'https://www.google.com/maps/search/?api=1&query=Bhumi+Foods+Thrissur+Kerala',
+    '/assets/images/spices.webp',
+    true
+  )
+ON CONFLICT (id) DO NOTHING;
+
+-- ── 8C. IFRAME VIDEO SECTIONS ────────────────────────────────
+CREATE TABLE IF NOT EXISTS iframe_videos (
+  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title_en        text NOT NULL,
+  title_ml        text,
+  description_en  text,
+  embed_url       text NOT NULL,
+  display_order   int NOT NULL DEFAULT 0,
+  is_active       boolean NOT NULL DEFAULT true,
+  created_at      timestamptz NOT NULL DEFAULT now()
+);
+
 -- ── 9. INDEXES ───────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_products_category    ON products(category_id);
 CREATE INDEX IF NOT EXISTS idx_products_featured    ON products(is_featured, featured_order) WHERE is_featured = true;
@@ -166,6 +222,8 @@ ALTER TABLE factory_videos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE trust_items    ENABLE ROW LEVEL SECURITY;
 ALTER TABLE orders         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE physical_stores ENABLE ROW LEVEL SECURITY;
+ALTER TABLE iframe_videos  ENABLE ROW LEVEL SECURITY;
 
 -- ── Drop existing policies (makes script safe to re-run) ─────
 DROP POLICY IF EXISTS "Public can read active categories"           ON categories;
@@ -175,6 +233,8 @@ DROP POLICY IF EXISTS "Public can read images of active products"   ON product_i
 DROP POLICY IF EXISTS "Public can read active factory videos"       ON factory_videos;
 DROP POLICY IF EXISTS "Public can read site settings"              ON site_settings;
 DROP POLICY IF EXISTS "Public can read active trust items"         ON trust_items;
+DROP POLICY IF EXISTS "Public can read active physical stores"     ON physical_stores;
+DROP POLICY IF EXISTS "Public can read active iframe videos"       ON iframe_videos;
 DROP POLICY IF EXISTS "Anyone can place an order"                  ON orders;
 DROP POLICY IF EXISTS "Admins can read orders"                     ON orders;
 DROP POLICY IF EXISTS "Admins can update order status"             ON orders;
@@ -185,6 +245,8 @@ DROP POLICY IF EXISTS "Admins manage images"                       ON product_im
 DROP POLICY IF EXISTS "Admins manage videos"                       ON factory_videos;
 DROP POLICY IF EXISTS "Admins update settings"                     ON site_settings;
 DROP POLICY IF EXISTS "Admins manage trust items"                  ON trust_items;
+DROP POLICY IF EXISTS "Admins manage physical stores"              ON physical_stores;
+DROP POLICY IF EXISTS "Admins manage iframe videos"                ON iframe_videos;
 
 -- ── Public read policies ──────────────────────────────────
 CREATE POLICY "Public can read active categories"
@@ -247,6 +309,52 @@ CREATE POLICY "Admins update settings"
 
 CREATE POLICY "Admins manage trust items"
   ON trust_items FOR ALL USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Public can read active physical stores"
+  ON physical_stores FOR SELECT USING (is_active = true);
+
+CREATE POLICY "Admins manage physical stores"
+  ON physical_stores FOR ALL USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Public can read active iframe videos"
+  ON iframe_videos FOR SELECT USING (is_active = true);
+
+CREATE POLICY "Admins manage iframe videos"
+  ON iframe_videos FOR ALL USING (auth.role() = 'authenticated');
+
+
+-- ════════════════════════════════════════════════════════════
+-- STORAGE BUCKETS (videos & stores)
+-- Safe to run in Supabase SQL Editor
+-- ════════════════════════════════════════════════════════════
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('videos', 'videos', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('stores', 'stores', true)
+ON CONFLICT (id) DO NOTHING;
+
+DROP POLICY IF EXISTS "Public read videos and stores" ON storage.objects;
+DROP POLICY IF EXISTS "Admins upload videos and stores" ON storage.objects;
+DROP POLICY IF EXISTS "Admins update videos and stores" ON storage.objects;
+DROP POLICY IF EXISTS "Admins delete videos and stores" ON storage.objects;
+
+CREATE POLICY "Public read videos and stores"
+  ON storage.objects FOR SELECT
+  USING (bucket_id IN ('videos', 'stores', 'product-images'));
+
+CREATE POLICY "Admins upload videos and stores"
+  ON storage.objects FOR INSERT
+  WITH CHECK (bucket_id IN ('videos', 'stores', 'product-images') AND auth.role() = 'authenticated');
+
+CREATE POLICY "Admins update videos and stores"
+  ON storage.objects FOR UPDATE
+  USING (bucket_id IN ('videos', 'stores', 'product-images') AND auth.role() = 'authenticated');
+
+CREATE POLICY "Admins delete videos and stores"
+  ON storage.objects FOR DELETE
+  USING (bucket_id IN ('videos', 'stores', 'product-images') AND auth.role() = 'authenticated');
 
 
 -- ════════════════════════════════════════════════════════════

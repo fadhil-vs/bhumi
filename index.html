@@ -41,7 +41,7 @@
   <!-- Styles -->
   <link rel="stylesheet" href="/assets/css/main.css">
 
-  <!-- Favicon placeholder -->
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="/assets/images/logo.png">
 </head>
 
@@ -71,26 +71,29 @@
 
 
   <!-- ═══════════════════════════════════════════════
-       SECTION 2 — BEST SELLERS (9 Products Grid)
+       SECTION 2 — BEST SELLERS (Products Grid)
   ═══════════════════════════════════════════════ -->
-  <section id="featured" class="bg-white py-8 md:py-14" aria-labelledby="featured-heading">
+  <section id="featured" class="bg-white py-10 md:py-16 border-b border-[#D6E4F2]/70" aria-labelledby="featured-heading">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Header -->
-      <div class="text-center mb-6 md:mb-8">
-        <span class="block text-[#B27A12] text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2">Best Sellers</span>
+      <div class="text-center mb-8 md:mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EEF4FA] text-[#27598A] border border-[#D6E4F2] text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] mb-3">Best Sellers</span>
         <h2 id="featured-heading" class="font-heading text-2xl md:text-[36px] lg:text-[44px] text-[#27598A] font-bold leading-tight mb-2">
           Our Most Popular Range
         </h2>
         <p class="text-[#6B7280] text-sm md:text-base leading-relaxed max-w-md mx-auto">
-          Handpicked by our customers, freshly ground in Thrissur.
+          Handpicked by our customers, washed, sun-dried, and freshly ground in Mundur, Thrissur.
         </p>
       </div>
 
-      <!-- View All Products — Button 1 (Solid) -->
-      <div class="mb-6 md:mb-8">
+      <!-- View All Products — Top Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 md:mb-8">
+        <p class="text-xs font-semibold text-[#27598A]/80 uppercase tracking-wider">
+          100% Chemical-Free &bull; Fresh Batch Weekly
+        </p>
         <a href="/products.html"
-          class="block w-full md:w-auto md:inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#27598A] hover:bg-[#1B4170] px-6 py-3 rounded-[2px] transition-colors duration-200 text-center"
+          class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#27598A] hover:bg-[#1B4170] px-6 py-3 rounded-[4px] transition-colors duration-200 text-center shadow-sm"
           style="min-height:44px;">
           View All Products
           <svg class="w-4 h-4 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -99,17 +102,17 @@
         </a>
       </div>
 
-      <!-- 9-Product Grid (2 cols mobile, 3 from md) -->
-      <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4" role="list" aria-label="Featured products">
-        <!-- JS fills this grid with up to 9 products -->
+      <!-- Product Grid -->
+      <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5" role="list" aria-label="Featured products">
+        <!-- JS fills this grid -->
       </div>
 
-      <!-- View All Products — Button 2 (Outlined) -->
-      <div class="mt-6 md:mt-8 text-center">
+      <!-- View All Products — Bottom Outlined -->
+      <div class="mt-8 md:mt-10 text-center">
         <a href="/products.html"
-          class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#27598A] border border-[#27598A] hover:bg-[#27598A] hover:text-white px-6 py-3 rounded-[2px] transition-all duration-200"
+          class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#27598A] border border-[#27598A] hover:bg-[#27598A] hover:text-white px-7 py-3 rounded-[4px] transition-all duration-200"
           style="min-height:44px;">
-          View All Products
+          Explore Complete Catalog
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
           </svg>
@@ -122,7 +125,7 @@
   <!-- ═══════════════════════════════════════════════
        SECTION 3 — INSIDE OUR FACTORY
   ═══════════════════════════════════════════════ -->
-  <section id="process" class="bg-[#27598A] py-12 md:py-20 overflow-hidden" aria-labelledby="process-heading">
+  <section id="process" class="bg-gradient-to-b from-[#27598A] to-[#1B4170] py-14 md:py-20 overflow-hidden" aria-labelledby="process-heading">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Header -->
@@ -132,23 +135,42 @@
           <h2 id="process-heading" class="font-heading text-2xl md:text-[36px] lg:text-[44px] text-white font-bold leading-tight mb-4">
             See the Difference<br>in Every Step
           </h2>
-          <p class="text-white/60 text-sm md:text-base leading-relaxed">
-            From sourcing carefully selected raw ingredients to cleaning, drying, grinding and packing — discover how our products are prepared.
+          <p class="text-white/75 text-sm md:text-base leading-relaxed">
+            From sourcing carefully selected raw ingredients to washing, sun-drying, grinding, and hygienic packing in Mundur, Thrissur — watch how your spices are prepared.
           </p>
         </div>
-        <a href="#process"
-          class="inline-flex items-center gap-2 text-sm font-semibold text-[#FCD34D] border border-[#FCD34D]/40 px-5 py-3 hover:bg-[#FCD34D] hover:text-[#1B4170] transition-all duration-200 self-start lg:self-auto flex-shrink-0 rounded-[2px]"
-          style="min-height:48px;">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          Watch Our Process
-        </a>
+
+        <div class="flex items-center gap-3 self-start lg:self-auto flex-shrink-0">
+          <!-- Mobile/Tablet Scroll Controls -->
+          <div class="flex lg:hidden items-center gap-2">
+            <button type="button" onclick="scrollProcessRow(-1)" aria-label="Scroll process steps left"
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" onclick="scrollProcessRow(1)" aria-label="Scroll process steps right"
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <a href="#process-videos"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-[#1B4170] bg-white hover:bg-[#EEF4FA] px-5 py-3 transition-all duration-200 rounded-[4px] shadow-sm"
+            style="min-height:46px;">
+            <svg class="w-4 h-4 text-[#27598A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Watch Our Process
+          </a>
+        </div>
       </div>
 
       <!-- Mobile: horizontal scroll -->
-      <div class="lg:hidden scroll-snap-x -mx-4 px-4 pb-4" role="list" aria-label="Production process steps">
+      <div id="process-scroll-container" class="lg:hidden scroll-snap-x -mx-4 px-4 pb-4 overflow-x-auto" role="list" aria-label="Production process steps">
         <div id="process-videos" class="flex gap-3.5" style="width: max-content;">
           <!-- JS renders 5 video cards -->
         </div>
@@ -160,25 +182,71 @@
       </div>
 
       <!-- Location label -->
-      <div class="hidden lg:flex items-center justify-between mt-6 px-1" aria-hidden="true">
-        <div class="h-px flex-1 bg-white/10"></div>
-        <span class="mx-4 text-xs text-white/30 uppercase tracking-widest">Mundur, Thrissur · Kerala</span>
-        <div class="h-px flex-1 bg-white/10"></div>
+      <div class="flex items-center justify-between mt-8 pt-6 border-t border-white/15" aria-hidden="true">
+        <div class="h-px flex-1 bg-white/15"></div>
+        <span class="mx-4 text-[11px] sm:text-xs text-white/60 uppercase tracking-[0.25em]">Mundur, Thrissur &bull; Kerala</span>
+        <div class="h-px flex-1 bg-white/15"></div>
       </div>
     </div>
   </section>
 
 
   <!-- ═══════════════════════════════════════════════
-       SECTION 4 — OUR STORY
+       SECTION 3B — IFRAME VIDEO HIGHLIGHTS (Dynamic)
   ═══════════════════════════════════════════════ -->
-  <section id="story" class="py-12 md:py-20 overflow-hidden bg-[#EEF4FA]" aria-labelledby="story-heading">
+  <section id="video-showcase" class="hidden bg-[#EEF4FA] py-12 md:py-16 border-b border-[#D6E4F2]" aria-labelledby="video-showcase-heading">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-white text-[#27598A] border border-[#D6E4F2] text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] mb-3">Video Highlights</span>
+        <h2 id="video-showcase-heading" class="font-heading text-2xl md:text-[36px] text-[#27598A] font-bold leading-tight">
+          Stories &amp; Recipes from Our Kitchen
+        </h2>
+      </div>
+      <div id="video-showcase-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS renders iframe video embeds from Supabase -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 4 — VISIT OUR PHYSICAL STORES (2 Stores)
+  ═══════════════════════════════════════════════ -->
+  <section id="store" class="bg-white py-14 md:py-20 border-b border-[#D6E4F2]" aria-labelledby="store-heading">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="mb-8 md:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="block text-[#B27A12] text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] mb-2">Direct Factory Outlets</span>
+          <h2 id="store-heading" class="font-heading text-2xl md:text-[36px] text-[#27598A] font-bold leading-tight">
+            Visit Our Physical Stores
+          </h2>
+        </div>
+        <p class="text-sm text-[#6B7280] max-w-md">
+          Experience the aroma of freshly milled spices in person and shop our full range directly from our two Thrissur outlets.
+        </p>
+      </div>
+
+      <!-- 2 Physical Stores Grid (Populated dynamically by home.js) -->
+      <div id="stores-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- JS renders Store 1 and Store 2 -->
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 5 — OUR STORY
+  ═══════════════════════════════════════════════ -->
+  <section id="story" class="py-14 md:py-20 overflow-hidden bg-[#EEF4FA]" aria-labelledby="story-heading">
     <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
         <!-- Image side -->
         <div class="relative order-2 lg:order-1">
-          <div class="aspect-[4/5] overflow-hidden relative rounded-[2px]">
+          <div class="aspect-[4/5] overflow-hidden relative rounded-xl border border-[#D6E4F2] shadow-md bg-white">
             <img src="/assets/images/cocunut_fact.webp"
               alt="Bhumi Foods factory, Mundur Thrissur"
               class="w-full h-full object-cover"
@@ -186,11 +254,22 @@
               width="600" height="750">
           </div>
 
-          <!-- Floating quote card -->
-          <div class="absolute -bottom-5 -right-4 md:-right-6 bg-[#27598A] text-white p-5 max-w-[200px] shadow-lg rounded-[2px]" role="presentation">
+          <!-- Floating Trust Badge (Top Left) -->
+          <div class="hidden sm:flex items-center gap-3 bg-white border border-[#D6E4F2] shadow-lg rounded-xl px-4 py-3 absolute top-4 left-4">
+            <div class="w-9 h-9 rounded-full bg-[#EEF4FA] text-[#27598A] flex items-center justify-center font-bold text-xs">
+              100%
+            </div>
+            <div>
+              <p class="text-xs font-bold text-[#27598A]">FSSAI Compliant Hygiene</p>
+              <p class="text-[11px] text-[#6B7280]">Washed &amp; Milled in Kerala</p>
+            </div>
+          </div>
+
+          <!-- Floating quote card (Bottom Right) -->
+          <div class="absolute -bottom-5 -right-2 md:-right-6 bg-[#27598A] text-white p-5 max-w-[215px] shadow-lg rounded-xl border border-white/15" role="presentation">
             <p class="font-heading italic text-[#FCD34D] text-xs leading-relaxed mb-2">"Rooted in Nature,<br>Crafted for You."</p>
             <div class="h-px w-8 bg-[#FCD34D]/50 mb-2"></div>
-            <p class="text-white/50 text-[10px] uppercase tracking-widest">Mundur, Thrissur</p>
+            <p class="text-white/70 text-[10px] uppercase tracking-widest">Mundur, Thrissur</p>
           </div>
         </div>
 
@@ -198,46 +277,77 @@
         <div class="order-1 lg:order-2">
           <span class="block text-[#B27A12] text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] mb-4">Our Story</span>
 
-          <h2 id="story-heading" class="font-heading font-bold leading-tight mb-6"
-            style="font-size: clamp(1.9rem, 4vw, 3rem); color: #27598A;">
+          <h2 id="story-heading" class="font-heading font-bold leading-tight mb-6 text-[#27598A]"
+            style="font-size: clamp(1.9rem, 4vw, 3rem);">
             More Than Spices.<br>
-            <em style="color: #B27A12;">A Tradition<br>of Flavour.</em>
+            <em class="text-[#B27A12]">A Tradition<br>of Flavour.</em>
           </h2>
 
           <div class="space-y-4 text-[#1F2937] leading-relaxed text-[15px] md:text-base" id="brand-story-text">
             <p>
-              Rooted in the spice-rich lands of Kerala, Bhumi Foods was founded with a simple belief — that great food begins with honest ingredients.
+              Rooted in the spice-rich lands of Kerala, <strong>Bhumi Foods</strong> was founded with a simple belief — that great food begins with honest ingredients.
             </p>
             <p>
-              From our processing unit in Mundur, Thrissur, we source, clean, dry, grind and pack every product with the same attention that home cooks bring to their kitchens.
+              From our processing unit in <strong>Mundur, Thrissur</strong>, we source, clean, sun-dry, grind and pack every product with the same attention that home cooks bring to their kitchens.
             </p>
             <p class="text-[#6B7280] text-sm italic">
               No shortcuts. No additives. Just the pure, intense flavours that Kerala is known for.
             </p>
           </div>
 
-          <!-- Values grid -->
-          <div class="grid grid-cols-2 gap-4 mt-8 pt-8 border-t border-[#D6E4F2]">
-            <div>
-              <span class="text-[#27598A] font-semibold text-sm block mb-1">Pure Ingredients</span>
-              <span class="text-[#6B7280] text-xs leading-relaxed">From farms we trust, chosen with care.</span>
+          <!-- 2x2 Values Grid with Blue & White Icon Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-8 border-t border-[#D6E4F2]">
+            <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-[#D6E4F2]/80">
+              <div class="w-10 h-10 rounded-lg bg-[#EEF4FA] text-[#27598A] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12m0 0C12 7 7 4 3 4c0 5 3 8 9 8zm0 0c0-5 5-8 9-8 0 5-3 8-9 8z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-[#27598A] font-semibold text-sm block mb-0.5">Pure Ingredients</span>
+                <span class="text-[#6B7280] text-xs leading-relaxed">From farms we trust, chosen with care.</span>
+              </div>
             </div>
-            <div>
-              <span class="text-[#27598A] font-semibold text-sm block mb-1">Fresh Grinding</span>
-              <span class="text-[#6B7280] text-xs leading-relaxed">Ground fresh for the fullest flavour.</span>
+
+            <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-[#D6E4F2]/80">
+              <div class="w-10 h-10 rounded-lg bg-[#EEF4FA] text-[#27598A] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-[#27598A] font-semibold text-sm block mb-0.5">Fresh Grinding</span>
+                <span class="text-[#6B7280] text-xs leading-relaxed">Ground fresh for the fullest flavour.</span>
+              </div>
             </div>
-            <div>
-              <span class="text-[#27598A] font-semibold text-sm block mb-1">Kerala Tradition</span>
-              <span class="text-[#6B7280] text-xs leading-relaxed">Recipes rooted in generations of cooking.</span>
+
+            <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-[#D6E4F2]/80">
+              <div class="w-10 h-10 rounded-lg bg-[#EEF4FA] text-[#27598A] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-[#27598A] font-semibold text-sm block mb-0.5">Kerala Tradition</span>
+                <span class="text-[#6B7280] text-xs leading-relaxed">Recipes rooted in generations of cooking.</span>
+              </div>
             </div>
-            <div>
-              <span class="text-[#27598A] font-semibold text-sm block mb-1">Hygienic Process</span>
-              <span class="text-[#6B7280] text-xs leading-relaxed">Clean, sealed and packed with care.</span>
+
+            <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-[#D6E4F2]/80">
+              <div class="w-10 h-10 rounded-lg bg-[#EEF4FA] text-[#27598A] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-[#27598A] font-semibold text-sm block mb-0.5">Hygienic Process</span>
+                <span class="text-[#6B7280] text-xs leading-relaxed">Clean, sealed and packed with care.</span>
+              </div>
             </div>
           </div>
 
-          <a href="#" class="inline-flex items-center gap-2 mt-8 text-sm font-semibold text-[#27598A] border-b border-[#27598A]/40 pb-0.5 hover:text-[#1B4170] hover:border-[#1B4170] transition-colors duration-200">
-            Learn More About Us
+          <a href="#process" class="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-[4px] bg-[#27598A] hover:bg-[#1B4170] text-white text-sm font-semibold transition-colors duration-200 shadow-sm">
+            Discover Our Craftsmanship
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
             </svg>
@@ -269,12 +379,9 @@
 
 
   <!-- ═══════════════════════════════════════════════
-       POST-RENDER: sync grid duplicates
-       (desktop grids filled from mobile JS output)
+       POST-RENDER: sync grid duplicates & process scroll
   ═══════════════════════════════════════════════ -->
   <script type="module">
-    // After home.js fills the mobile scroll containers,
-    // mirror content to the desktop grids.
     import '/js/pages/home.js';
 
     function mirrorGrid(sourceId, targetId) {
@@ -284,7 +391,6 @@
       const observer = new MutationObserver(() => {
         if (source.children.length > 0) {
           target.innerHTML = source.innerHTML;
-          // Fix widths (mobile sets explicit width)
           target.querySelectorAll('[style*="width"]').forEach(el => {
             el.style.removeProperty('width');
           });
@@ -295,6 +401,13 @@
 
     mirrorGrid('featured-grid',  'featured-grid-desktop');
     mirrorGrid('process-videos', 'process-videos-desktop');
+
+    window.scrollProcessRow = function(direction) {
+      const container = document.getElementById('process-scroll-container');
+      if (container) {
+        container.scrollBy({ left: direction * 280, behavior: 'smooth' });
+      }
+    };
   </script>
 
 </body>
